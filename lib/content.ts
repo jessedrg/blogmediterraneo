@@ -16,6 +16,78 @@ export function pick<T>(options: T[], seed: string): T {
   return options[hash(seed) % options.length]
 }
 
+const CURRENT_YEAR = new Date().getFullYear()
+
+// ── Metatags comerciales ────────────────────────────────────────────────
+// Títulos y descripciones orientados a CTR y conversión, con variación
+// determinista para evitar meta duplicados entre las miles de páginas.
+
+type MetaOut = { title: string; description: string; keywords: string[] }
+
+export function cityTreatmentMeta(t: Treatment, c: City): MetaOut {
+  const seed = `${t.slug}-${c.name}-meta`
+  const price = "25€"
+  const titles = [
+    `${t.name} en ${c.name} ⭐ Desde ${price} · Sin Esperas | Endocrinos`,
+    `${t.name} ${c.name} ✓ Consulta ${price} · Cita en 24-48h | ${CURRENT_YEAR}`,
+    `Clínica ${t.name} en ${c.name} · Primera Cita ${price} ¡Sin Listas!`,
+    `${t.name} ${c.name}: Reserva Hoy por ${price} · Endocrinos Colegiados`,
+  ]
+  const descriptions = [
+    `¿Buscas ${t.name} en ${c.name}? Endocrinos colegiados, primera consulta por solo ${price} y SIN listas de espera. Reserva online hoy y empieza a perder peso de forma segura. ✓ Cita en 24-48h.`,
+    `${t.name} en ${c.name} (${c.province}) con médicos especialistas. Oferta primera consulta ${price} ⭐ Sin esperas. Plan personalizado de pérdida de peso. ¡Reserva tu cita online ahora!`,
+    `Empieza con ${t.name} en ${c.name} desde ${price}. Endocrinos colegiados, atención rápida y seguimiento real. Miles de pacientes ya confían en nosotros. Reserva online sin esperas.`,
+    `${t.name} en ${c.name} al mejor precio: primera valoración ${price}, sin listas de espera y con endocrinos. Descubre si es tu tratamiento ideal. ✓ Reserva online en 2 minutos.`,
+  ]
+  return {
+    title: pick(titles, seed),
+    description: pick(descriptions, seed + "d"),
+    keywords: [
+      `${t.name} ${c.name}`,
+      `comprar ${t.name} ${c.name}`,
+      `${t.name} ${c.name} precio`,
+      `${t.name} sin receta ${c.name}`,
+      `clínica ${t.name} ${c.name}`,
+      `${t.name} cerca de mí`,
+      `endocrino ${c.name}`,
+      `perder peso ${c.name}`,
+    ],
+  }
+}
+
+export function treatmentMeta(t: Treatment): MetaOut {
+  const price = "25€"
+  return {
+    title: `${t.name} ⭐ Desde ${price} · Sin Esperas | Endocrinos Colegiados ${CURRENT_YEAR}`,
+    description: `${t.name} (${t.activeIngredient}) con endocrinos colegiados. Primera consulta por solo ${price}, SIN listas de espera. Plan de pérdida de peso personalizado. ✓ Reserva online hoy y empieza en 24-48h.`,
+    keywords: [
+      t.name,
+      `comprar ${t.name}`,
+      `${t.name} precio`,
+      `${t.name} sin receta`,
+      `${t.name} opiniones`,
+      `${t.name} para adelgazar`,
+      "endocrino pérdida de peso",
+    ],
+  }
+}
+
+export function cityMeta(c: City): MetaOut {
+  const price = "25€"
+  return {
+    title: `Clínica Pérdida de Peso en ${c.name} ✓ Ozempic, Wegovy y Mounjaro · ${price}`,
+    description: `Tratamientos GLP-1 (Ozempic, Wegovy, Mounjaro) con endocrinos en ${c.name} (${c.province}). Primera consulta ${price} ⭐ Sin listas de espera. Reserva online y empieza a perder peso en 24-48h.`,
+    keywords: [
+      `clínica pérdida de peso ${c.name}`,
+      `Ozempic ${c.name}`,
+      `Wegovy ${c.name}`,
+      `Mounjaro ${c.name}`,
+      `endocrino ${c.name}`,
+      `adelgazar ${c.name}`,
+    ],
+  }
+}
+
 export function cityTreatmentIntro(t: Treatment, c: City): string {
   const seed = `${t.slug}-${c.name}-intro`
   const options = [

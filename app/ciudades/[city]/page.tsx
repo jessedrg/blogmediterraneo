@@ -9,6 +9,7 @@ import { TrustBar, HowItWorks, CtaBanner } from "@/components/sections"
 import { treatments } from "@/lib/treatments"
 import { uniqueCities, getCity, slugify } from "@/lib/cities"
 import { site } from "@/lib/site"
+import { cityMeta } from "@/lib/content"
 
 export const dynamicParams = false
 
@@ -22,10 +23,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { city } = await params
   const c = getCity(city)
   if (!c) return {}
+  const m = cityMeta(c)
   return {
-    title: `Clínica de pérdida de peso en ${c.name} | Ozempic, Wegovy y Mounjaro`,
-    description: `Tratamientos GLP-1 con endocrinos en ${c.name} (${c.province}). Ozempic, Wegovy y Mounjaro. Primera consulta por ${site.consultationPrice}, sin listas de espera.`,
+    title: m.title,
+    description: m.description,
+    keywords: m.keywords,
     alternates: { canonical: `/ciudades/${slugify(c.name)}` },
+    openGraph: {
+      title: m.title,
+      description: m.description,
+      url: `https://${site.domain}/ciudades/${slugify(c.name)}`,
+      type: "website",
+      siteName: site.siteName,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: m.title,
+      description: m.description,
+    },
   }
 }
 

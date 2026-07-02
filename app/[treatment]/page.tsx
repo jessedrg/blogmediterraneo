@@ -9,6 +9,7 @@ import { Faq, HowItWorks, TrustBar } from "@/components/sections"
 import { treatments, treatmentSlugs, getTreatment } from "@/lib/treatments"
 import { uniqueCities, slugify } from "@/lib/cities"
 import { site } from "@/lib/site"
+import { treatmentMeta } from "@/lib/content"
 
 export const dynamicParams = false
 
@@ -22,14 +23,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { treatment } = await params
   const t = getTreatment(treatment)
   if (!t) return {}
+  const m = treatmentMeta(t)
   return {
-    title: `${t.name} con endocrinos | ${t.activeIngredient}`,
-    description: `${t.summary} Primera consulta por ${site.consultationPrice}, sin listas de espera.`,
+    title: m.title,
+    description: m.description,
+    keywords: m.keywords,
     alternates: { canonical: `/${t.slug}` },
     openGraph: {
-      title: `${t.name} con endocrinos`,
-      description: t.tagline,
+      title: m.title,
+      description: m.description,
       url: `https://${site.domain}/${t.slug}`,
+      type: "website",
+      siteName: site.siteName,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: m.title,
+      description: m.description,
     },
   }
 }

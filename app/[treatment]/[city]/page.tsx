@@ -16,6 +16,7 @@ import {
   cityTreatmentRanking,
   cityTreatmentSections,
   relatedSearches,
+  cityTreatmentMeta,
 } from "@/lib/content"
 import { site } from "@/lib/site"
 
@@ -34,14 +35,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const t = getTreatment(treatment)
   const c = getCity(city)
   if (!t || !c) return {}
+  const m = cityTreatmentMeta(t, c)
+  const url = `https://${site.domain}/${t.slug}/${slugify(c.name)}`
   return {
-    title: `${t.name} en ${c.name} | Clínica con endocrinos · Consulta ${site.consultationPrice}`,
-    description: `${t.name} en ${c.name} (${c.province}) con endocrinos colegiados. Primera consulta por ${site.consultationPrice}, sin listas de espera. Reserva online en DoctorLife.`,
+    title: m.title,
+    description: m.description,
+    keywords: m.keywords,
     alternates: { canonical: `/${t.slug}/${slugify(c.name)}` },
     openGraph: {
-      title: `${t.name} en ${c.name}`,
-      description: `${t.name} con endocrinos en ${c.name}. Primera consulta por ${site.consultationPrice}.`,
-      url: `https://${site.domain}/${t.slug}/${slugify(c.name)}`,
+      title: m.title,
+      description: m.description,
+      url,
+      type: "website",
+      siteName: site.siteName,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: m.title,
+      description: m.description,
     },
   }
 }
