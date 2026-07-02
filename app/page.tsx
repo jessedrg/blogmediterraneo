@@ -37,40 +37,63 @@ export default function HomePage() {
       <SiteHeader />
       <main>
         {/* Hero */}
-        <section className="mx-auto max-w-6xl px-4 pt-14 pb-10 md:pt-20">
-          <div className="grid items-center gap-10 lg:grid-cols-2">
-            <div>
-              <span className="inline-flex items-center gap-2 rounded-full bg-accent px-3 py-1 text-xs font-semibold text-accent-foreground">
-                <Star className="size-3.5" /> Primera consulta {site.consultationPrice} · sin listas de espera
-              </span>
-              <h1 className="mt-5 text-balance text-4xl font-bold leading-tight tracking-tight text-foreground sm:text-5xl">
-                Tratamientos de pérdida de peso con endocrinos
-              </h1>
-              <p className="mt-5 max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground">
-                Ozempic, Wegovy y Mounjaro prescritos y supervisados por especialistas.
-                Reserva tu primera consulta por {site.consultationPrice} y empieza tu plan
-                personalizado, sin esperas.
-              </p>
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <CtaButton size="lg">Reserva tu consulta por {site.consultationPrice}</CtaButton>
-                <Link
-                  href="/tratamientos"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-border px-5 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-muted"
-                >
-                  Ver tratamientos <ArrowRight className="size-4" />
-                </Link>
+        <section className="relative overflow-hidden">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[420px] bg-accent/40"
+          />
+          <div className="mx-auto max-w-6xl px-4 pt-14 pb-10 md:pt-20">
+            <div className="grid items-center gap-10 lg:grid-cols-2">
+              <div>
+                <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-card px-3 py-1 text-xs font-semibold text-primary shadow-sm">
+                  <Star className="size-3.5 fill-primary" /> Primera consulta {site.consultationPrice} · sin listas de espera
+                </span>
+                <h1 className="mt-5 text-balance text-4xl font-bold leading-tight tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+                  Tratamientos de pérdida de peso con endocrinos
+                </h1>
+                <p className="mt-5 max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground">
+                  Ozempic, Wegovy y Mounjaro prescritos y supervisados por especialistas.
+                  Reserva tu primera consulta por {site.consultationPrice} y empieza tu plan
+                  personalizado, sin esperas.
+                </p>
+                <div className="mt-8 flex flex-wrap items-center gap-3">
+                  <CtaButton size="lg">Reserva tu consulta por {site.consultationPrice}</CtaButton>
+                  <Link
+                    href="/tratamientos"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-5 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-muted"
+                  >
+                    Ver tratamientos <ArrowRight className="size-4" />
+                  </Link>
+                </div>
+                <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
+                  <span className="flex items-center gap-1.5">
+                    <span className="flex text-primary">
+                      {Array.from({ length: 5 }).map((_, i) => (
+                        <Star key={i} className="size-4 fill-primary" />
+                      ))}
+                    </span>
+                    <strong className="font-semibold text-foreground">4,9/5</strong> valoración media
+                  </span>
+                  <span className="hidden h-4 w-px bg-border sm:block" />
+                  <span>+2.000 pacientes atendidos</span>
+                </div>
               </div>
-            </div>
-            <div className="relative">
-              <div className="overflow-hidden rounded-3xl border border-border shadow-sm">
-                <Image
-                  src="/images/hero-clinica.png"
-                  alt="Endocrinóloga atendiendo a un paciente en una consulta de DoctorLife"
-                  width={720}
-                  height={620}
-                  className="h-full w-full object-cover"
-                  priority
-                />
+              <div className="relative">
+                <div className="overflow-hidden rounded-3xl border border-border shadow-lg">
+                  <Image
+                    src="/images/hero-clinica.png"
+                    alt="Endocrinóloga atendiendo a un paciente en una consulta médica"
+                    width={720}
+                    height={620}
+                    className="h-full w-full object-cover"
+                    priority
+                  />
+                </div>
+                <div className="absolute -bottom-5 -left-4 hidden rounded-2xl border border-border bg-card p-4 shadow-lg sm:block">
+                  <p className="text-xs font-medium text-muted-foreground">Primera consulta</p>
+                  <p className="mt-0.5 text-2xl font-bold text-foreground">{site.consultationPrice}</p>
+                  <p className="text-xs text-primary">Sin listas de espera</p>
+                </div>
               </div>
             </div>
           </div>

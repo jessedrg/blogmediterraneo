@@ -9,7 +9,7 @@ import { treatments } from "@/lib/treatments"
 export const metadata: Metadata = {
   title: "Tratamientos GLP-1: Ozempic, Wegovy y Mounjaro",
   description:
-    "Descubre nuestros tratamientos médicos de pérdida de peso: Ozempic, Wegovy, Mounjaro y consulta de endocrinología. Prescritos por endocrinos. Primera consulta $499 MXN.",
+    "Descubre nuestros tratamientos médicos de pérdida de peso: Ozempic, Wegovy, Mounjaro y consulta de endocrinología. Prescritos por endocrinos. Primera consulta 25 €.",
   alternates: { canonical: "/tratamientos" },
 }
 

@@ -10,7 +10,7 @@ import { site } from "@/lib/site"
 export const metadata: Metadata = {
   title: "Clínicas por ciudad | Tratamientos GLP-1 en el Mediterráneo",
   description:
-    "Encuentra tratamientos GLP-1 (Ozempic, Wegovy, Mounjaro) con endocrinos en tu ciudad. Cobertura en Cataluña, Comunidad Valenciana, Murcia, Andalucía e Islas Baleares. Consulta $499 MXN.",
+    "Encuentra tratamientos GLP-1 (Ozempic, Wegovy, Mounjaro) con endocrinos en tu ciudad. Cobertura en Cataluña, Comunidad Valenciana, Murcia, Andalucía e Islas Baleares. Consulta 25 €.",
   alternates: { canonical: "/ciudades" },
 }
 

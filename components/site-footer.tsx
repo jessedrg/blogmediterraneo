@@ -14,7 +14,7 @@ export function SiteFooter() {
               <span className="flex size-8 items-center justify-center rounded-full bg-primary text-primary-foreground">
                 <HeartPulse className="size-4" />
               </span>
-              <span className="text-base font-bold text-foreground">{site.name}</span>
+              <span className="text-base font-bold text-foreground">{site.siteName}</span>
             </Link>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
               {site.tagline}. Primera consulta por {site.consultationPrice} sin listas de espera.
@@ -87,7 +87,7 @@ export function SiteFooter() {
 
         <div className="mt-12 border-t border-border pt-6">
           <p className="text-xs leading-relaxed text-muted-foreground">
-            {site.name} ofrece información general sobre tratamientos médicos de pérdida de peso.
+            {site.siteName} ofrece información general sobre tratamientos médicos de pérdida de peso.
             El contenido de este sitio tiene carácter informativo y no sustituye el consejo médico.
             Los tratamientos con Ozempic, Wegovy y Mounjaro requieren prescripción y seguimiento por
             un endocrino. Consulta siempre con un profesional sanitario.

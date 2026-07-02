@@ -6,12 +6,12 @@ export const site = {
   ctaUrl: "https://doctorlife.io",
   // Nombre público del blog / sitio (igual que el dominio).
   siteName: "Clínicas Mediterráneo",
-  consultationPrice: "$499 MXN",
+  consultationPrice: "25 €",
   phone: "+34 910 000 000",
-  legalName: "DoctorLife Clínicas",
+  legalName: "Clínicas Mediterráneo",
   tagline: "Tratamientos médicos de pérdida de peso con endocrinos colegiados",
   description:
-    "Clínica de tratamientos GLP-1 (Ozempic, Wegovy, Mounjaro) con endocrinos. Primera consulta por $499 MXN, sin listas de espera. Reserva online en todo el Mediterráneo.",
+    "Clínica de tratamientos GLP-1 (Ozempic, Wegovy, Mounjaro) con endocrinos. Primera consulta por 25 €, sin listas de espera. Reserva online en todo el Mediterráneo.",
 } as const
 
 export function slugify(input: string): string {

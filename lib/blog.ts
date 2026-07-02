@@ -33,7 +33,7 @@ export const posts: BlogPost[] = [
       { type: "h2", text: "Un enfoque integral, no una solución aislada" },
       { type: "p", text: "Los análogos del GLP-1 no son una solución mágica ni funcionan solos. Su máxima eficacia se alcanza cuando se integran en un plan que incluye pautas de nutrición, actividad física adaptada y seguimiento médico continuo. La medicación facilita el proceso, pero el cambio de hábitos es lo que consolida los resultados en el tiempo." },
       { type: "ul", items: ["Reducen el apetito y la ansiedad por la comida", "Se administran habitualmente una vez por semana", "Forman parte de un plan integral, no de una solución aislada", "Requieren ajuste de dosis y seguimiento por un endocrino"] },
-      { type: "p", text: "En DoctorLife la primera consulta con un endocrino cuesta $499 MXN y no hay listas de espera, para que puedas valorar con un especialista si un tratamiento GLP-1 es adecuado para ti y cómo integrarlo en un plan seguro y personalizado." },
+      { type: "p", text: "En DoctorLife la primera consulta con un endocrino cuesta 25 € y no hay listas de espera, para que puedas valorar con un especialista si un tratamiento GLP-1 es adecuado para ti y cómo integrarlo en un plan seguro y personalizado." },
     ],
   },
   {
@@ -57,7 +57,7 @@ export const posts: BlogPost[] = [
       { type: "h2", text: "¿Cuál es mejor para mí?" },
       { type: "p", text: "No existe una respuesta única ni un tratamiento universalmente mejor. La elección depende de tu historia clínica, tus objetivos, tu tolerancia, la presencia de otras condiciones como la diabetes y la valoración del especialista. Lo que funciona muy bien para una persona puede no ser lo más adecuado para otra." },
       { type: "p", text: "Por eso la decisión siempre la toma un endocrino tras valorar tu caso en consulta, y no debe basarse en recomendaciones de terceros ni en la compra por cuenta propia. El seguimiento posterior es igual de importante que la elección inicial, ya que permite ajustar la dosis y evaluar la respuesta." },
-      { type: "p", text: "En DoctorLife puedes reservar tu primera consulta por $499 MXN, sin listas de espera, para que un endocrino te indique cuál de estas opciones encaja mejor con tu situación." },
+      { type: "p", text: "En DoctorLife puedes reservar tu primera consulta por 25 €, sin listas de espera, para que un endocrino te indique cuál de estas opciones encaja mejor con tu situación." },
     ],
   },
   {
@@ -78,14 +78,14 @@ export const posts: BlogPost[] = [
       { type: "p", text: "Muchas personas recurren a estos canales buscando ahorrar o evitar esperas. Sin embargo, el riesgo para la salud y la posibilidad de recibir un producto falsificado o mal conservado convierten ese supuesto ahorro en un peligro real. La salud no es el lugar para asumir estos riesgos." },
       { type: "h2", text: "La vía segura: consulta con un endocrino" },
       { type: "p", text: "La forma correcta y segura de acceder a un tratamiento GLP-1 es a través de una consulta médica. Un endocrino valora si el tratamiento es adecuado para ti, lo prescribe con la dosis correcta, te indica cómo administrarlo y hace un seguimiento de tu evolución. Así se garantiza tanto la seguridad como la eficacia." },
-      { type: "p", text: "En DoctorLife hemos eliminado las dos barreras que empujan a la gente a los canales inseguros: el precio y la espera. La primera consulta con un endocrino cuesta $499 MXN y no hay listas de espera. Es la manera de acceder a estos tratamientos con todas las garantías." },
+      { type: "p", text: "En DoctorLife hemos eliminado las dos barreras que empujan a la gente a los canales inseguros: el precio y la espera. La primera consulta con un endocrino cuesta 25 € y no hay listas de espera. Es la manera de acceder a estos tratamientos con todas las garantías." },
     ],
   },
   {
     slug: "cuanto-cuesta-tratamiento-glp1-precio",
     title: "¿Cuánto cuesta un tratamiento GLP-1? Precio real",
     excerpt:
-      "Desglosamos los factores que determinan el precio de tratamientos como Ozempic, Wegovy y Mounjaro, y cómo dar el primer paso por $499 MXN la primera consulta.",
+      "Desglosamos los factores que determinan el precio de tratamientos como Ozempic, Wegovy y Mounjaro, y cómo dar el primer paso por 25 € la primera consulta.",
     category: "Guías",
     date: "2026-03-18",
     readingTime: "7 min",
@@ -95,12 +95,12 @@ export const posts: BlogPost[] = [
       { type: "ul", items: ["El medicamento concreto y su principio activo (semaglutida, tirzepatida...)", "La dosis prescrita, que se ajusta de forma progresiva", "La duración del tratamiento, que es individual", "La farmacia donde se dispensa"] },
       { type: "p", text: "Por eso no existe un precio único aplicable a todo el mundo: el coste real depende de la pauta que el endocrino considere adecuada para tu caso tras la valoración." },
       { type: "h2", text: "El precio de la primera consulta sí es claro" },
-      { type: "p", text: "Lo que sí puede ser transparente y cerrado es el precio de la primera consulta médica. En DoctorLife esa primera valoración con un endocrino cuesta $499 MXN, un importe fijo y sin sorpresas. En ella el especialista evalúa tu caso, resuelve tus dudas y te explica el tratamiento más adecuado junto con su coste orientativo." },
+      { type: "p", text: "Lo que sí puede ser transparente y cerrado es el precio de la primera consulta médica. En DoctorLife esa primera valoración con un endocrino cuesta 25 €, un importe fijo y sin sorpresas. En ella el especialista evalúa tu caso, resuelve tus dudas y te explica el tratamiento más adecuado junto con su coste orientativo." },
       { type: "h2", text: "Cuidado con las ofertas demasiado buenas" },
       { type: "p", text: "Los precios excepcionalmente bajos en canales no oficiales suelen ser una señal de alarma: pueden corresponder a productos falsificados o mal conservados. Un tratamiento seguro tiene un coste asociado a la calidad del medicamento y al seguimiento médico que lo acompaña." },
       { type: "h2", text: "Invertir en seguimiento, no solo en medicación" },
       { type: "p", text: "Al valorar el coste conviene recordar que un buen tratamiento no es solo el fármaco, sino también el acompañamiento: ajuste de dosis, resolución de dudas, control de efectos secundarios y seguimiento de resultados. Ese seguimiento es lo que marca la diferencia entre un tratamiento eficaz y seguro y uno que no lo es." },
-      { type: "p", text: "Si quieres saber cuánto costaría tu tratamiento concreto, el primer paso es reservar tu consulta por $499 MXN en DoctorLife, sin listas de espera." },
+      { type: "p", text: "Si quieres saber cuánto costaría tu tratamiento concreto, el primer paso es reservar tu consulta por 25 € en DoctorLife, sin listas de espera." },
     ],
   },
   {
@@ -122,7 +122,7 @@ export const posts: BlogPost[] = [
       { type: "p", text: "Al final de la consulta tendrás una recomendación personalizada sobre el tratamiento más adecuado para tu caso, ya sea un tratamiento GLP-1 u otra opción, así como los siguientes pasos a seguir y una idea clara del proceso y del seguimiento." },
       { type: "h2", text: "El seguimiento posterior" },
       { type: "p", text: "La primera consulta no es un punto final, sino el inicio de un acompañamiento. El seguimiento permite ajustar la dosis, resolver dudas que surjan y evaluar la evolución para asegurar que el tratamiento funciona de forma segura y eficaz." },
-      { type: "p", text: "En DoctorLife esta primera consulta cuesta $499 MXN y se realiza sin listas de espera, de forma presencial u online según tu preferencia." },
+      { type: "p", text: "En DoctorLife esta primera consulta cuesta 25 € y se realiza sin listas de espera, de forma presencial u online según tu preferencia." },
     ],
   },
   {
@@ -145,7 +145,7 @@ export const posts: BlogPost[] = [
       { type: "p", text: "Es un matiz importante: el tratamiento forma parte de un proceso de cambio de hábitos. El seguimiento médico y la consolidación de esos hábitos son clave para mantener los resultados a largo plazo. Por eso el acompañamiento profesional es tan importante como la medicación." },
       { type: "h2", text: "\"Solo sirven para personas con mucho sobrepeso\"" },
       { type: "p", text: "No necesariamente. La indicación depende de la valoración clínica de cada caso, que tiene en cuenta el peso, pero también los factores de riesgo y la historia clínica. Solo un endocrino puede determinar si un tratamiento es adecuado para ti." },
-      { type: "p", text: "Si tienes dudas sobre qué es cierto en tu caso concreto, lo mejor es resolverlas con un especialista. En DoctorLife la primera consulta cuesta $499 MXN, sin listas de espera." },
+      { type: "p", text: "Si tienes dudas sobre qué es cierto en tu caso concreto, lo mejor es resolverlas con un especialista. En DoctorLife la primera consulta cuesta 25 €, sin listas de espera." },
     ],
   },
   {
@@ -168,7 +168,7 @@ export const posts: BlogPost[] = [
       { type: "p", text: "El acceso ágil también importa: las esperas excesivas retrasan el inicio del tratamiento y empujan a algunas personas hacia canales inseguros. Una clínica de confianza facilita el acceso sin comprometer la calidad." },
       { type: "h2", text: "Checklist para elegir bien" },
       { type: "ul", items: ["Que los tratamientos los prescriban endocrinos colegiados", "Que incluyan seguimiento y ajuste de dosis", "Que la información y los precios sean transparentes", "Que no haya listas de espera interminables", "Que ofrezcan opción de consulta online si te resulta más cómodo"] },
-      { type: "p", text: "En DoctorLife trabajamos con endocrinos colegiados, ofrecemos seguimiento continuo y la primera consulta cuesta $499 MXN sin listas de espera, con atención a pacientes de todo el Mediterráneo. Es nuestra forma de reunir todas estas garantías en un mismo sitio." },
+      { type: "p", text: "En DoctorLife trabajamos con endocrinos colegiados, ofrecemos seguimiento continuo y la primera consulta cuesta 25 € sin listas de espera, con atención a pacientes de todo el Mediterráneo. Es nuestra forma de reunir todas estas garantías en un mismo sitio." },
     ],
   },
 ]
