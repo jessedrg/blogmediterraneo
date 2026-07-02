@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { MapPin, Check, Star, Trophy, Lock } from "lucide-react"
+import { MapPin, Check, Star, Trophy, Lock, Search } from "lucide-react"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { CtaButton } from "@/components/cta-button"
@@ -14,6 +14,8 @@ import {
   cityTreatmentClosing,
   cityTreatmentFaqs,
   cityTreatmentRanking,
+  cityTreatmentSections,
+  relatedSearches,
 } from "@/lib/content"
 import { site } from "@/lib/site"
 
@@ -55,6 +57,8 @@ export default async function CityTreatmentPage({ params }: Props) {
   const closing = cityTreatmentClosing(t, c)
   const faqs = cityTreatmentFaqs(t, c)
   const ranking = cityTreatmentRanking(t, c)
+  const sections = cityTreatmentSections(t, c)
+  const searches = relatedSearches(t, c)
 
   const otherTreatments = treatments.filter((x) => x.slug !== t.slug)
   const nearbyCities = uniqueCities
@@ -73,12 +77,26 @@ export default async function CityTreatmentPage({ params }: Props) {
     priceRange: site.consultationPrice,
   }
 
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  }
+
   return (
     <>
       <SiteHeader />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       <main>
         {/* Hero */}
@@ -208,19 +226,44 @@ export default async function CityTreatmentPage({ params }: Props) {
           </p>
         </section>
 
-        {/* Body content */}
+        {/* Body content: long-form, cubre todas las intenciones de búsqueda */}
         <section className="mx-auto max-w-3xl px-4 py-16">
           <h2 className="text-balance text-2xl font-bold tracking-tight text-foreground">
             {t.name} con endocrinos en {c.name}
           </h2>
           <p className="mt-4 leading-relaxed text-muted-foreground">{why}</p>
-          <p className="mt-4 leading-relaxed text-muted-foreground">{t.summary}</p>
 
-          <h3 className="mt-8 text-lg font-semibold text-foreground">¿Para quién es?</h3>
-          <p className="mt-2 leading-relaxed text-muted-foreground">{t.indicatedFor}</p>
-
-          <h3 className="mt-8 text-lg font-semibold text-foreground">Cómo se administra</h3>
-          <p className="mt-2 leading-relaxed text-muted-foreground">{t.administration}</p>
+          <div className="mt-6 space-y-5">
+            {sections.map((block, i) => {
+              if (block.type === "h2") {
+                return (
+                  <h2
+                    key={i}
+                    className="pt-4 text-xl font-bold tracking-tight text-foreground sm:text-2xl"
+                  >
+                    {block.text}
+                  </h2>
+                )
+              }
+              if (block.type === "ul") {
+                return (
+                  <ul key={i} className="space-y-2">
+                    {block.items?.map((item, j) => (
+                      <li key={j} className="flex gap-3 leading-relaxed text-muted-foreground">
+                        <Check className="mt-1 size-4 shrink-0 text-primary" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )
+              }
+              return (
+                <p key={i} className="leading-relaxed text-muted-foreground">
+                  {block.text}
+                </p>
+              )
+            })}
+          </div>
 
           <div className="mt-8 rounded-2xl border border-primary/20 bg-accent/40 p-6">
             <p className="leading-relaxed text-accent-foreground">{closing}</p>
@@ -233,6 +276,29 @@ export default async function CityTreatmentPage({ params }: Props) {
         <HowItWorks />
 
         <Faq items={faqs} />
+
+        {/* Búsquedas relacionadas (refuerzo de intenciones long-tail) */}
+        <section className="mx-auto max-w-6xl px-4 pt-6 pb-4">
+          <div className="flex items-center gap-2 text-muted-foreground">
+            <Search className="size-4" />
+            <h2 className="text-xl font-semibold text-foreground">
+              Búsquedas relacionadas con {t.name} en {c.name}
+            </h2>
+          </div>
+          <div className="mt-5 flex flex-wrap gap-2.5">
+            {searches.map((s) => (
+              <span
+                key={s}
+                className="rounded-full border border-border bg-card px-3 py-1.5 text-sm text-muted-foreground"
+              >
+                {s}
+              </span>
+            ))}
+          </div>
+          <div className="mt-6">
+            <CtaButton>Resuelve tu búsqueda: reserva por {site.consultationPrice}</CtaButton>
+          </div>
+        </section>
 
         {/* Internal links: other treatments in same city */}
         <section className="mx-auto max-w-6xl px-4 pb-4">

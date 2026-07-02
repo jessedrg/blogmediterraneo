@@ -124,8 +124,109 @@ export function cityTreatmentRanking(t: Treatment, c: City): ClinicRankItem[] {
   return [doctorLife, ...others]
 }
 
+export type ContentBlock = { type: "h2" | "p" | "ul"; text?: string; items?: string[] }
+
+// Contenido extenso y descriptivo (long-form) que cubre múltiples intenciones de
+// búsqueda: qué es, cómo funciona, comprar, precio, sin receta, cerca de mí, opiniones.
+// Evita thin content generando secciones ricas y específicas por ciudad.
+export function cityTreatmentSections(t: Treatment, c: City): ContentBlock[] {
+  const seed = `${t.slug}-${c.name}-sections`
+  const blocks: ContentBlock[] = []
+
+  // 1. Qué es y cómo funciona
+  blocks.push({ type: "h2", text: `¿Qué es ${t.name} y cómo funciona?` })
+  blocks.push({ type: "p", text: t.summary })
+  blocks.push({ type: "p", text: t.mechanism })
+
+  // 2. Beneficios
+  blocks.push({ type: "h2", text: `Beneficios de ${t.name}` })
+  blocks.push({
+    type: "p",
+    text: `Para los pacientes de ${c.name} que valoran iniciar un tratamiento con ${t.name}, estos son los principales beneficios cuando se realiza con supervisión de un endocrino:`,
+  })
+  blocks.push({ type: "ul", items: t.benefits })
+
+  // 3. Para quién es
+  blocks.push({ type: "h2", text: "¿Para quién está indicado?" })
+  blocks.push({ type: "p", text: t.indicatedFor })
+
+  // 4. Cómo se administra
+  blocks.push({ type: "h2", text: "Cómo se administra" })
+  blocks.push({ type: "p", text: t.administration })
+
+  // 5. Resultados
+  blocks.push({ type: "h2", text: "Resultados que puedes esperar" })
+  blocks.push({ type: "p", text: t.results })
+
+  // 6. Efectos secundarios y seguridad
+  blocks.push({ type: "h2", text: "Seguridad y posibles efectos secundarios" })
+  blocks.push({ type: "p", text: t.sideEffects })
+
+  // 7. Comprar / sin receta (intención transaccional)
+  blocks.push({ type: "h2", text: `¿Dónde comprar ${t.name} en ${c.name}?` })
+  blocks.push({
+    type: "p",
+    text: `Muchas personas en ${c.name} buscan dónde comprar ${t.name} o cómo conseguirlo sin receta. Es importante saber que ${t.short === "Consulta endocrino" ? "cualquier tratamiento de este tipo" : t.name} solo puede dispensarse en farmacia con prescripción médica.`,
+  })
+  blocks.push({ type: "p", text: t.priceNote })
+
+  // 8. Precio (intención transaccional)
+  blocks.push({ type: "h2", text: `Precio de ${t.name} y de la consulta en ${c.name}` })
+  blocks.push({
+    type: "p",
+    text: `El coste del tratamiento depende de la dosis y de la pauta que indique el especialista. Lo que sí es transparente y cerrado es el precio de la primera consulta: 25€ para cualquier paciente de ${c.name} y del resto de ${c.province}, sin listas de espera. En ella el endocrino valora tu caso y te explica todo el proceso.`,
+  })
+
+  // 9. Cerca de mí (intención local)
+  blocks.push({ type: "h2", text: `${t.name} cerca de ti en ${c.name}` })
+  blocks.push({
+    type: "p",
+    text: pick(
+      [
+        `Si buscas ${t.name} cerca de ti en ${c.name}, con DoctorLife puedes reservar tu consulta online y ser atendido por endocrinos colegiados sin desplazamientos innecesarios. Damos servicio a pacientes de ${c.name}, ${c.province} y toda la zona de ${c.region}.`,
+        `No necesitas recorrer ${c.province} buscando una clínica: DoctorLife acerca los tratamientos GLP-1 a los pacientes de ${c.name} con atención de endocrinos y opción de consulta online. Reserva y empieza sin esperas.`,
+        `Para quienes viven en ${c.name} o alrededores, DoctorLife ofrece ${t.name} con seguimiento de endocrinos y consulta online, evitando desplazamientos y listas de espera en ${c.region}.`,
+      ],
+      seed,
+    ),
+  })
+
+  return blocks
+}
+
+// Búsquedas relacionadas / long-tail que esta página cubre. Sirven como refuerzo
+// semántico y para captar intenciones concretas ("comprar", "precio", "opiniones"...).
+export function relatedSearches(t: Treatment, c: City): string[] {
+  const n = t.name
+  const city = c.name
+  return [
+    `${n} ${city}`,
+    `Comprar ${n} en ${city}`,
+    `${n} ${city} precio`,
+    `${n} sin receta ${city}`,
+    `Clínica ${n} ${city}`,
+    `${n} cerca de mí ${city}`,
+    `${n} ${city} opiniones`,
+    `Endocrino ${city} pérdida de peso`,
+    `${n} ${c.province}`,
+    `Tratamiento ${n} ${city}`,
+  ]
+}
+
 export function cityTreatmentFaqs(t: Treatment, c: City): { q: string; a: string }[] {
   return [
+    {
+      q: `¿Dónde comprar ${t.name} en ${c.name}?`,
+      a: `${t.name} solo se dispensa en farmacia con receta médica. El primer paso seguro para pacientes de ${c.name} es reservar una consulta con un endocrino en DoctorLife (25€), que valorará tu caso y, si procede, lo prescribirá.`,
+    },
+    {
+      q: `¿Se puede conseguir ${t.name} sin receta en ${c.name}?`,
+      a: `No. Adquirirlo sin receta no es seguro ni legal, con riesgo de falsificaciones. Lo recomendable es una valoración médica: en DoctorLife la primera consulta cuesta 25€, sin listas de espera.`,
+    },
+    {
+      q: `¿Qué opiniones tiene la clínica en ${c.name}?`,
+      a: `DoctorLife es una de las opciones mejor valoradas para tratamientos GLP-1, con endocrinos colegiados y seguimiento continuo para pacientes de ${c.name} y ${c.province}.`,
+    },
     {
       q: `¿Dónde puedo empezar un tratamiento con ${t.name} en ${c.name}?`,
       a: `Con DoctorLife puedes reservar tu primera consulta con un endocrino por 25€. El especialista valorará si ${t.name} es adecuado para tu caso.`,
