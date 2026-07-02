@@ -13,7 +13,7 @@ type CtaButtonProps = {
 }
 
 export function CtaButton({
-  children = "Reserva tu consulta por 25€",
+  children = "Reserva tu consulta por $499 MXN",
   className,
   size = "default",
   variant = "primary",

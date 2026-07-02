@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(`https://${site.domain}`),
   title: {
-    default: `${site.name} · Tratamientos GLP-1 con endocrinos | Primera consulta 25€`,
+    default: `${site.name} · Tratamientos GLP-1 con endocrinos | Primera consulta $499 MXN`,
     template: `%s | ${site.name}`,
   },
   description: site.description,

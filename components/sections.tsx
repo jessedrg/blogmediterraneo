@@ -19,7 +19,7 @@ const trustItems = [
   },
   {
     icon: Wallet,
-    title: "Primera consulta 25€",
+    title: "Primera consulta $499 MXN",
     text: "Precio claro y sin sorpresas para tu valoración inicial.",
   },
   {
@@ -56,7 +56,7 @@ const steps = [
   {
     icon: CalendarCheck,
     title: "1. Reserva tu consulta",
-    text: "Elige el horario que mejor te venga. La primera consulta cuesta 25€.",
+    text: "Elige el horario que mejor te venga. La primera consulta cuesta $499 MXN.",
   },
   {
     icon: Video,

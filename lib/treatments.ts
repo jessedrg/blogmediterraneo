@@ -64,7 +64,7 @@ export const treatments: Treatment[] = [
     results:
       "Los resultados varían según cada persona, el punto de partida y la adherencia al plan. En general, combinado con pautas de nutrición y seguimiento, permite una pérdida de peso gradual a lo largo de las semanas. El endocrino establece objetivos realistas y revisa la evolución en cada visita.",
     priceNote:
-      "El precio de Ozempic depende de la dosis y de la farmacia, y solo puede dispensarse con receta. Comprar semaglutida por internet o sin prescripción es peligroso e ilegal: existe riesgo de falsificaciones y de un uso sin control médico. La vía segura es una consulta con un endocrino, que en DoctorLife cuesta 25€ sin listas de espera.",
+      "El precio de Ozempic depende de la dosis y de la farmacia, y solo puede dispensarse con receta. Comprar semaglutida por internet o sin prescripción es peligroso e ilegal: existe riesgo de falsificaciones y de un uso sin control médico. La vía segura es una consulta con un endocrino, que en DoctorLife cuesta $499 MXN sin listas de espera.",
     faqs: [
       {
         q: "¿Ozempic sirve para perder peso?",
@@ -80,7 +80,7 @@ export const treatments: Treatment[] = [
       },
       {
         q: "¿Cuánto cuesta Ozempic?",
-        a: "El precio depende de la dosis y de la farmacia. En DoctorLife la primera consulta con el endocrino cuesta 25€ y ahí se te informa de todo el proceso y del tratamiento.",
+        a: "El precio depende de la dosis y de la farmacia. En DoctorLife la primera consulta con el endocrino cuesta $499 MXN y ahí se te informa de todo el proceso y del tratamiento.",
       },
     ],
   },
@@ -116,7 +116,7 @@ export const treatments: Treatment[] = [
     results:
       "Combinado con cambios en la alimentación y actividad física, Wegovy puede favorecer una pérdida de peso significativa y sostenida en el tiempo. Los resultados dependen de cada paciente y del cumplimiento del plan; el especialista fija metas realistas y hace seguimiento.",
     priceNote:
-      "El precio de Wegovy varía según la dosis y disponibilidad, y requiere receta médica. Adquirirlo sin prescripción entraña riesgos de seguridad y de producto falsificado. Lo correcto es una valoración con un endocrino: en DoctorLife la primera consulta cuesta 25€, sin listas de espera.",
+      "El precio de Wegovy varía según la dosis y disponibilidad, y requiere receta médica. Adquirirlo sin prescripción entraña riesgos de seguridad y de producto falsificado. Lo correcto es una valoración con un endocrino: en DoctorLife la primera consulta cuesta $499 MXN, sin listas de espera.",
     faqs: [
       {
         q: "¿En qué se diferencia Wegovy de Ozempic?",
@@ -132,7 +132,7 @@ export const treatments: Treatment[] = [
       },
       {
         q: "¿Wegovy necesita receta?",
-        a: "Sí, requiere prescripción médica. En DoctorLife un endocrino valora tu caso en la primera consulta por 25€.",
+        a: "Sí, requiere prescripción médica. En DoctorLife un endocrino valora tu caso en la primera consulta por $499 MXN.",
       },
     ],
   },
@@ -168,7 +168,7 @@ export const treatments: Treatment[] = [
     results:
       "La tirzepatida ha mostrado un efecto notable sobre el control del peso y metabólico dentro de un plan supervisado. Los resultados son individuales y dependen del cumplimiento del tratamiento y de las pautas de nutrición; el endocrino marca objetivos realistas y revisa la evolución.",
     priceNote:
-      "El precio de Mounjaro depende de la dosis y solo se dispensa con receta. Comprar tirzepatida sin prescripción es arriesgado y desaconsejado. La forma segura de empezar es una consulta con un endocrino, que en DoctorLife cuesta 25€ sin esperas.",
+      "El precio de Mounjaro depende de la dosis y solo se dispensa con receta. Comprar tirzepatida sin prescripción es arriesgado y desaconsejado. La forma segura de empezar es una consulta con un endocrino, que en DoctorLife cuesta $499 MXN sin esperas.",
     faqs: [
       {
         q: "¿Qué es la tirzepatida de Mounjaro?",
@@ -184,7 +184,7 @@ export const treatments: Treatment[] = [
       },
       {
         q: "¿Cuánto cuesta empezar con Mounjaro?",
-        a: "La primera consulta con el endocrino en DoctorLife cuesta 25€. Allí se valora tu caso y se te explica el tratamiento y su coste.",
+        a: "La primera consulta con el endocrino en DoctorLife cuesta $499 MXN. Allí se valora tu caso y se te explica el tratamiento y su coste.",
       },
     ],
   },
@@ -200,7 +200,7 @@ export const treatments: Treatment[] = [
       "Valoración completa por un endocrino colegiado",
       "Plan personalizado según tu historia clínica",
       "Sin listas de espera",
-      "Primera consulta por 25€",
+      "Primera consulta por $499 MXN",
     ],
     indicatedFor:
       "Cualquier persona que quiera perder peso de forma médica y segura, o que tenga dudas sobre qué tratamiento es adecuado para su caso.",
@@ -213,14 +213,14 @@ export const treatments: Treatment[] = [
       "Plan de pérdida de peso totalmente personalizado",
       "Resolución de dudas sobre Ozempic, Wegovy y Mounjaro",
       "Seguimiento y ajuste del tratamiento en el tiempo",
-      "Primera consulta por 25€ y sin listas de espera",
+      "Primera consulta por $499 MXN y sin listas de espera",
     ],
     sideEffects:
       "La consulta en sí no tiene efectos secundarios. Su valor está en garantizar que cualquier tratamiento posterior se realice con seguridad, evitando riesgos de la automedicación o de productos adquiridos sin control médico.",
     results:
       "Al terminar la consulta tendrás claridad sobre tu situación y un plan concreto de próximos pasos. Los resultados del tratamiento dependerán de la opción elegida y del seguimiento, siempre con objetivos realistas fijados por el especialista.",
     priceNote:
-      "La primera consulta cuesta 25€, un precio transparente y sin sorpresas, y no hay listas de espera. Es la alternativa segura frente a comprar medicamentos por internet sin supervisión.",
+      "La primera consulta cuesta $499 MXN, un precio transparente y sin sorpresas, y no hay listas de espera. Es la alternativa segura frente a comprar medicamentos por internet sin supervisión.",
     faqs: [
       {
         q: "¿Qué incluye la primera consulta?",
@@ -228,7 +228,7 @@ export const treatments: Treatment[] = [
       },
       {
         q: "¿Cuánto cuesta la primera consulta?",
-        a: "La primera consulta cuesta 25€ y no hay listas de espera.",
+        a: "La primera consulta cuesta $499 MXN y no hay listas de espera.",
       },
       {
         q: "¿La consulta puede ser online?",

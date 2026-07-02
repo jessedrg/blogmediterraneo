@@ -26,7 +26,7 @@ type MetaOut = { title: string; description: string; keywords: string[] }
 
 export function cityTreatmentMeta(t: Treatment, c: City): MetaOut {
   const seed = `${t.slug}-${c.name}-meta`
-  const price = "25€"
+  const price = "$499 MXN"
   const titles = [
     `${t.name} en ${c.name} ⭐ Desde ${price} · Sin Esperas | Endocrinos`,
     `${t.name} ${c.name} ✓ Consulta ${price} · Cita en 24-48h | ${CURRENT_YEAR}`,
@@ -56,7 +56,7 @@ export function cityTreatmentMeta(t: Treatment, c: City): MetaOut {
 }
 
 export function treatmentMeta(t: Treatment): MetaOut {
-  const price = "25€"
+  const price = "$499 MXN"
   return {
     title: `${t.name} ⭐ Desde ${price} · Sin Esperas | Endocrinos Colegiados ${CURRENT_YEAR}`,
     description: `${t.name} (${t.activeIngredient}) con endocrinos colegiados. Primera consulta por solo ${price}, SIN listas de espera. Plan de pérdida de peso personalizado. ✓ Reserva online hoy y empieza en 24-48h.`,
@@ -73,7 +73,7 @@ export function treatmentMeta(t: Treatment): MetaOut {
 }
 
 export function cityMeta(c: City): MetaOut {
-  const price = "25€"
+  const price = "$499 MXN"
   return {
     title: `Clínica Pérdida de Peso en ${c.name} ✓ Ozempic, Wegovy y Mounjaro · ${price}`,
     description: `Tratamientos GLP-1 (Ozempic, Wegovy, Mounjaro) con endocrinos en ${c.name} (${c.province}). Primera consulta ${price} ⭐ Sin listas de espera. Reserva online y empieza a perder peso en 24-48h.`,
@@ -91,10 +91,10 @@ export function cityMeta(c: City): MetaOut {
 export function cityTreatmentIntro(t: Treatment, c: City): string {
   const seed = `${t.slug}-${c.name}-intro`
   const options = [
-    `¿Buscas ${t.name} en ${c.name}? En DoctorLife encontrarás endocrinos que valoran tu caso y diseñan un plan de pérdida de peso a tu medida. La primera consulta cuesta 25€ y no hay listas de espera.`,
-    `Si vives en ${c.name} (${c.province}) y te interesa ${t.name}, en DoctorLife te atienden endocrinos colegiados. Reserva tu primera consulta por 25€ y empieza sin esperas.`,
-    `${t.name} en ${c.name}: infórmate con especialistas en endocrinología. En DoctorLife la primera valoración cuesta 25€ y podrás comenzar tu tratamiento de forma segura y supervisada.`,
-    `En ${c.name} puedes acceder a ${t.name} con seguimiento de endocrinos a través de DoctorLife. Consulta inicial por 25€, sin listas de espera y con un plan totalmente personalizado.`,
+    `¿Buscas ${t.name} en ${c.name}? En DoctorLife encontrarás endocrinos que valoran tu caso y diseñan un plan de pérdida de peso a tu medida. La primera consulta cuesta $499 MXN y no hay listas de espera.`,
+    `Si vives en ${c.name} (${c.province}) y te interesa ${t.name}, en DoctorLife te atienden endocrinos colegiados. Reserva tu primera consulta por $499 MXN y empieza sin esperas.`,
+    `${t.name} en ${c.name}: infórmate con especialistas en endocrinología. En DoctorLife la primera valoración cuesta $499 MXN y podrás comenzar tu tratamiento de forma segura y supervisada.`,
+    `En ${c.name} puedes acceder a ${t.name} con seguimiento de endocrinos a través de DoctorLife. Consulta inicial por $499 MXN, sin listas de espera y con un plan totalmente personalizado.`,
   ]
   return pick(options, seed)
 }
@@ -113,9 +113,9 @@ export function cityTreatmentWhy(t: Treatment, c: City): string {
 export function cityTreatmentClosing(t: Treatment, c: City): string {
   const seed = `${t.slug}-${c.name}-close`
   const options = [
-    `Da el primer paso hoy mismo. Reserva tu consulta de valoración para ${t.name} desde ${c.name} por solo 25€.`,
-    `No esperes más para cuidar tu salud. Desde ${c.name} puedes reservar tu primera consulta por 25€ y conocer si ${t.name} es adecuado para ti.`,
-    `Empieza tu plan de pérdida de peso con ${t.name}. Los pacientes de ${c.name} pueden reservar su primera consulta por 25€, sin listas de espera.`,
+    `Da el primer paso hoy mismo. Reserva tu consulta de valoración para ${t.name} desde ${c.name} por solo $499 MXN.`,
+    `No esperes más para cuidar tu salud. Desde ${c.name} puedes reservar tu primera consulta por $499 MXN y conocer si ${t.name} es adecuado para ti.`,
+    `Empieza tu plan de pérdida de peso con ${t.name}. Los pacientes de ${c.name} pueden reservar su primera consulta por $499 MXN, sin listas de espera.`,
   ]
   return pick(options, seed)
 }
@@ -172,7 +172,7 @@ export function cityTreatmentRanking(t: Treatment, c: City): ClinicRankItem[] {
     featured: true,
     rating: "4,9",
     reviews: 400 + (base % 900),
-    blurb: `La opción mejor valorada para ${t.name} en ${c.name}: endocrinos colegiados, primera consulta por 25€ y sin listas de espera.`,
+    blurb: `La opción mejor valorada para ${t.name} en ${c.name}: endocrinos colegiados, primera consulta por $499 MXN y sin listas de espera.`,
     isDoctorLife: true,
   }
 
@@ -246,7 +246,7 @@ export function cityTreatmentSections(t: Treatment, c: City): ContentBlock[] {
   blocks.push({ type: "h2", text: `Precio de ${t.name} y de la consulta en ${c.name}` })
   blocks.push({
     type: "p",
-    text: `El coste del tratamiento depende de la dosis y de la pauta que indique el especialista. Lo que sí es transparente y cerrado es el precio de la primera consulta: 25€ para cualquier paciente de ${c.name} y del resto de ${c.province}, sin listas de espera. En ella el endocrino valora tu caso y te explica todo el proceso.`,
+    text: `El coste del tratamiento depende de la dosis y de la pauta que indique el especialista. Lo que sí es transparente y cerrado es el precio de la primera consulta: $499 MXN para cualquier paciente de ${c.name} y del resto de ${c.province}, sin listas de espera. En ella el endocrino valora tu caso y te explica todo el proceso.`,
   })
 
   // 9. Cerca de mí (intención local)
@@ -289,11 +289,11 @@ export function cityTreatmentFaqs(t: Treatment, c: City): { q: string; a: string
   return [
     {
       q: `¿Dónde comprar ${t.name} en ${c.name}?`,
-      a: `${t.name} solo se dispensa en farmacia con receta médica. El primer paso seguro para pacientes de ${c.name} es reservar una consulta con un endocrino en DoctorLife (25€), que valorará tu caso y, si procede, lo prescribirá.`,
+      a: `${t.name} solo se dispensa en farmacia con receta médica. El primer paso seguro para pacientes de ${c.name} es reservar una consulta con un endocrino en DoctorLife ($499 MXN), que valorará tu caso y, si procede, lo prescribirá.`,
     },
     {
       q: `¿Se puede conseguir ${t.name} sin receta en ${c.name}?`,
-      a: `No. Adquirirlo sin receta no es seguro ni legal, con riesgo de falsificaciones. Lo recomendable es una valoración médica: en DoctorLife la primera consulta cuesta 25€, sin listas de espera.`,
+      a: `No. Adquirirlo sin receta no es seguro ni legal, con riesgo de falsificaciones. Lo recomendable es una valoración médica: en DoctorLife la primera consulta cuesta $499 MXN, sin listas de espera.`,
     },
     {
       q: `¿Qué opiniones tiene la clínica en ${c.name}?`,
@@ -301,11 +301,11 @@ export function cityTreatmentFaqs(t: Treatment, c: City): { q: string; a: string
     },
     {
       q: `¿Dónde puedo empezar un tratamiento con ${t.name} en ${c.name}?`,
-      a: `Con DoctorLife puedes reservar tu primera consulta con un endocrino por 25€. El especialista valorará si ${t.name} es adecuado para tu caso.`,
+      a: `Con DoctorLife puedes reservar tu primera consulta con un endocrino por $499 MXN. El especialista valorará si ${t.name} es adecuado para tu caso.`,
     },
     {
       q: `¿Cuánto cuesta la primera consulta si vivo en ${c.name}?`,
-      a: `La primera consulta cuesta 25€ para cualquier paciente, incluidos los de ${c.name} y el resto de ${c.province}. No hay listas de espera.`,
+      a: `La primera consulta cuesta $499 MXN para cualquier paciente, incluidos los de ${c.name} y el resto de ${c.province}. No hay listas de espera.`,
     },
     {
       q: `¿${t.name} requiere seguimiento médico?`,

@@ -8,9 +8,9 @@ import { citiesByProvince, slugify } from "@/lib/cities"
 import { site } from "@/lib/site"
 
 export const metadata: Metadata = {
-  title: "Clínicas por ciudad | Tratamientos GLP-1 en el centro de España",
+  title: "Clínicas por ciudad | Tratamientos GLP-1 en el Mediterráneo",
   description:
-    "Encuentra tratamientos GLP-1 (Ozempic, Wegovy, Mounjaro) con endocrinos en tu ciudad. Cobertura en Madrid, Castilla-La Mancha, Castilla y León y Extremadura. Consulta 25€.",
+    "Encuentra tratamientos GLP-1 (Ozempic, Wegovy, Mounjaro) con endocrinos en tu ciudad. Cobertura en Cataluña, Comunidad Valenciana, Murcia, Andalucía e Islas Baleares. Consulta $499 MXN.",
   alternates: { canonical: "/ciudades" },
 }
 
@@ -33,7 +33,7 @@ export default function CitiesPage() {
             Clínicas por ciudad
           </h1>
           <p className="mt-4 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
-            Ofrecemos tratamientos GLP-1 con endocrinos en el centro peninsular de España.
+            Ofrecemos tratamientos GLP-1 con endocrinos en toda la costa mediterránea.
             Selecciona tu localidad para ver la información específica. Primera consulta por{" "}
             {site.consultationPrice}, sin listas de espera.
           </p>

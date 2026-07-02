@@ -25,7 +25,7 @@ const generalFaqs = [
   },
   {
     q: "¿Dónde tenéis clínicas?",
-    a: "Atendemos en toda España, con especial cobertura en Madrid, Castilla-La Mancha, Castilla y León y Extremadura.",
+    a: "Atendemos en toda la costa mediterránea, con especial cobertura en Cataluña, Comunidad Valenciana, Región de Murcia, Andalucía oriental e Islas Baleares.",
   },
 ]
 
