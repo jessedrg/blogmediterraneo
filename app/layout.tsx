@@ -2,6 +2,7 @@ import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
 import './globals.css'
+import { site } from '@/lib/site'
 
 const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] })
 const geistMono = Geist_Mono({
@@ -10,9 +11,39 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'v0 App',
-  description: 'Created with v0',
+  metadataBase: new URL(`https://${site.domain}`),
+  title: {
+    default: `${site.name} · Tratamientos GLP-1 con endocrinos | Primera consulta 25€`,
+    template: `%s | ${site.name}`,
+  },
+  description: site.description,
   generator: 'v0.app',
+  applicationName: site.name,
+  keywords: [
+    'Ozempic',
+    'Wegovy',
+    'Mounjaro',
+    'semaglutida',
+    'tirzepatida',
+    'endocrino',
+    'pérdida de peso',
+    'clínica GLP-1',
+    'tratamiento adelgazar',
+  ],
+  openGraph: {
+    type: 'website',
+    locale: 'es_ES',
+    siteName: site.name,
+    title: `${site.name} · Tratamientos GLP-1 con endocrinos`,
+    description: site.description,
+    url: `https://${site.domain}`,
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: `${site.name} · Tratamientos GLP-1 con endocrinos`,
+    description: site.description,
+  },
+  robots: { index: true, follow: true },
   icons: {
     icon: [
       {
@@ -33,11 +64,8 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  colorScheme: 'light dark',
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: 'white' },
-    { media: '(prefers-color-scheme: dark)', color: 'black' },
-  ],
+  colorScheme: 'light',
+  themeColor: '#0b7c7c',
 }
 
 export default function RootLayout({
@@ -46,7 +74,10 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
+    <html
+      lang="es"
+      className={`${geistSans.variable} ${geistMono.variable} bg-background`}
+    >
       <body className="font-sans antialiased">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}

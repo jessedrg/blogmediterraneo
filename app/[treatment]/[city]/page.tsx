@@ -1,0 +1,204 @@
+import type { Metadata } from "next"
+import Link from "next/link"
+import { notFound } from "next/navigation"
+import { MapPin, Check, Star } from "lucide-react"
+import { SiteHeader } from "@/components/site-header"
+import { SiteFooter } from "@/components/site-footer"
+import { CtaButton } from "@/components/cta-button"
+import { Faq, HowItWorks, TrustBar, CtaBanner } from "@/components/sections"
+import { treatments, getTreatment } from "@/lib/treatments"
+import { uniqueCities, getCity, slugify } from "@/lib/cities"
+import {
+  cityTreatmentIntro,
+  cityTreatmentWhy,
+  cityTreatmentClosing,
+  cityTreatmentFaqs,
+} from "@/lib/content"
+import { site } from "@/lib/site"
+
+export const dynamicParams = false
+
+export function generateStaticParams() {
+  return treatments.flatMap((t) =>
+    uniqueCities.map((c) => ({ treatment: t.slug, city: slugify(c.name) })),
+  )
+}
+
+type Props = { params: Promise<{ treatment: string; city: string }> }
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { treatment, city } = await params
+  const t = getTreatment(treatment)
+  const c = getCity(city)
+  if (!t || !c) return {}
+  return {
+    title: `${t.name} en ${c.name} | Clínica con endocrinos · Consulta ${site.consultationPrice}`,
+    description: `${t.name} en ${c.name} (${c.province}) con endocrinos colegiados. Primera consulta por ${site.consultationPrice}, sin listas de espera. Reserva online en DoctorLife.`,
+    alternates: { canonical: `/${t.slug}/${slugify(c.name)}` },
+    openGraph: {
+      title: `${t.name} en ${c.name}`,
+      description: `${t.name} con endocrinos en ${c.name}. Primera consulta por ${site.consultationPrice}.`,
+      url: `https://${site.domain}/${t.slug}/${slugify(c.name)}`,
+    },
+  }
+}
+
+export default async function CityTreatmentPage({ params }: Props) {
+  const { treatment, city } = await params
+  const t = getTreatment(treatment)
+  const c = getCity(city)
+  if (!t || !c) notFound()
+
+  const intro = cityTreatmentIntro(t, c)
+  const why = cityTreatmentWhy(t, c)
+  const closing = cityTreatmentClosing(t, c)
+  const faqs = cityTreatmentFaqs(t, c)
+
+  const otherTreatments = treatments.filter((x) => x.slug !== t.slug)
+  const nearbyCities = uniqueCities
+    .filter((x) => x.province === c.province && x.name !== c.name)
+    .slice(0, 8)
+
+  // JSON-LD para SEO local
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "MedicalClinic",
+    name: `${site.name} · ${t.name} en ${c.name}`,
+    description: `${t.name} con endocrinos en ${c.name}. Primera consulta por ${site.consultationPrice}.`,
+    areaServed: { "@type": "City", name: c.name },
+    address: { "@type": "PostalAddress", addressLocality: c.name, addressRegion: c.province, addressCountry: "ES" },
+    url: `https://${site.domain}/${t.slug}/${slugify(c.name)}`,
+    priceRange: site.consultationPrice,
+  }
+
+  return (
+    <>
+      <SiteHeader />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <main>
+        {/* Hero */}
+        <section className="mx-auto max-w-6xl px-4 pt-12 pb-8 md:pt-16">
+          <nav className="text-sm text-muted-foreground" aria-label="Migas de pan">
+            <Link href="/" className="hover:text-foreground">
+              Inicio
+            </Link>{" "}
+            /{" "}
+            <Link href={`/${t.slug}`} className="hover:text-foreground">
+              {t.name}
+            </Link>{" "}
+            / <span className="text-foreground">{c.name}</span>
+          </nav>
+
+          <div className="mt-6 grid items-start gap-8 lg:grid-cols-[1.4fr_1fr]">
+            <div>
+              <span className="inline-flex items-center gap-2 rounded-full bg-accent px-3 py-1 text-xs font-semibold text-accent-foreground">
+                <MapPin className="size-3.5" /> {c.name}, {c.province}
+              </span>
+              <h1 className="mt-4 text-balance text-4xl font-bold leading-tight tracking-tight text-foreground sm:text-5xl">
+                {t.name} en {c.name}
+              </h1>
+              <p className="mt-4 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
+                {intro}
+              </p>
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                <CtaButton size="lg">Reserva tu consulta por {site.consultationPrice}</CtaButton>
+                <span className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
+                  <Star className="size-4 text-primary" /> Sin listas de espera
+                </span>
+              </div>
+            </div>
+            <div className="rounded-2xl border border-border bg-card p-6">
+              <h2 className="text-sm font-semibold text-foreground">
+                {t.name} en {c.name} incluye
+              </h2>
+              <ul className="mt-4 space-y-3">
+                {t.highlights.map((h) => (
+                  <li key={h} className="flex gap-3 text-sm text-foreground">
+                    <Check className="mt-0.5 size-4 shrink-0 text-primary" />
+                    {h}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <TrustBar />
+
+        {/* Body content */}
+        <section className="mx-auto max-w-3xl px-4 py-16">
+          <h2 className="text-balance text-2xl font-bold tracking-tight text-foreground">
+            {t.name} con endocrinos en {c.name}
+          </h2>
+          <p className="mt-4 leading-relaxed text-muted-foreground">{why}</p>
+          <p className="mt-4 leading-relaxed text-muted-foreground">{t.summary}</p>
+
+          <h3 className="mt-8 text-lg font-semibold text-foreground">¿Para quién es?</h3>
+          <p className="mt-2 leading-relaxed text-muted-foreground">{t.indicatedFor}</p>
+
+          <h3 className="mt-8 text-lg font-semibold text-foreground">Cómo se administra</h3>
+          <p className="mt-2 leading-relaxed text-muted-foreground">{t.administration}</p>
+
+          <div className="mt-8 rounded-2xl border border-primary/20 bg-accent/40 p-6">
+            <p className="leading-relaxed text-accent-foreground">{closing}</p>
+            <div className="mt-5">
+              <CtaButton>Reservar consulta desde {c.name}</CtaButton>
+            </div>
+          </div>
+        </section>
+
+        <HowItWorks />
+
+        <Faq items={faqs} />
+
+        {/* Internal links: other treatments in same city */}
+        <section className="mx-auto max-w-6xl px-4 pb-4">
+          <h2 className="text-xl font-semibold text-foreground">
+            Otros tratamientos en {c.name}
+          </h2>
+          <div className="mt-5 grid gap-3 sm:grid-cols-3">
+            {otherTreatments.map((o) => (
+              <Link
+                key={o.slug}
+                href={`/${o.slug}/${slugify(c.name)}`}
+                className="rounded-xl border border-border bg-card p-4 text-sm font-medium text-foreground transition-colors hover:border-primary/40 hover:text-primary"
+              >
+                {o.name} en {c.name}
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        {/* Internal links: same treatment nearby cities */}
+        {nearbyCities.length > 0 && (
+          <section className="mx-auto max-w-6xl px-4 py-10">
+            <h2 className="text-xl font-semibold text-foreground">
+              {t.name} en otras ciudades de {c.province}
+            </h2>
+            <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+              {nearbyCities.map((n) => (
+                <Link
+                  key={n.name}
+                  href={`/${t.slug}/${slugify(n.name)}`}
+                  className="flex items-center gap-2 rounded-xl border border-border bg-card px-3 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-primary/40 hover:text-primary"
+                >
+                  <MapPin className="size-4 shrink-0 text-muted-foreground" />
+                  {n.name}
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <CtaBanner
+          title={`Empieza tu tratamiento con ${t.name} en ${c.name}`}
+          subtitle={`Primera consulta con un endocrino por ${site.consultationPrice}, sin listas de espera. Reserva online en menos de un minuto.`}
+        />
+      </main>
+      <SiteFooter />
+    </>
+  )
+}
