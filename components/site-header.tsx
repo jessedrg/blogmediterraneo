@@ -1,6 +1,5 @@
 import Link from "next/link"
 import { HeartPulse } from "lucide-react"
-import { CtaButton } from "./cta-button"
 import { site } from "@/lib/site"
 
 const nav = [
@@ -36,8 +35,6 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
-
-        <CtaButton className="hidden sm:inline-flex">Consulta 25€</CtaButton>
       </div>
     </header>
   )
