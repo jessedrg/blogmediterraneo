@@ -1,6 +1,7 @@
 export const site = {
   name: "DoctorLife",
   domain: "clinicascentropeninsular.com",
+  url: "https://clinicascentropeninsular.com",
   // Every funnel button points here.
   ctaUrl: "https://doctorlife.io",
   consultationPrice: "25\u20ac",
