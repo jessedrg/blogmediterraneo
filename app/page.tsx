@@ -82,10 +82,10 @@ export default function HomePage() {
                 <div className="overflow-hidden rounded-3xl border border-border shadow-lg">
                   <Image
                     src="/images/hero-clinica.png"
-                    alt="Endocrinóloga atendiendo a un paciente en una consulta médica"
+                    alt="Paciente sonriente tras su tratamiento de pérdida de peso"
                     width={720}
-                    height={620}
-                    className="h-full w-full object-cover"
+                    height={900}
+                    className="aspect-[4/5] h-full w-full object-cover object-top"
                     priority
                   />
                 </div>
