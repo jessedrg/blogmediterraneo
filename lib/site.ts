@@ -3,7 +3,9 @@ export const site = {
   domain: "clinicascentropeninsular.com",
   url: "https://clinicascentropeninsular.com",
   // Every funnel button points here.
-  ctaUrl: "https://doctorlife.io",
+  ctaUrl: "https://doctorlife.es",
+  // Nombre público del blog / sitio (igual que el dominio).
+  siteName: "Clínicas Centro Peninsular",
   consultationPrice: "25\u20ac",
   phone: "+34 910 000 000",
   legalName: "DoctorLife Clínicas",

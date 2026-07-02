@@ -48,6 +48,82 @@ export function cityTreatmentClosing(t: Treatment, c: City): string {
   return pick(options, seed)
 }
 
+export type ClinicRankItem = {
+  rank: number
+  name: string
+  featured: boolean
+  rating: string
+  reviews: number
+  blurb: string
+  // Solo DoctorLife tiene enlace; el resto NO enlazan a ninguna web externa.
+  isDoctorLife: boolean
+}
+
+// Fragmentos para construir nombres de clínicas genéricas (sin marca real y sin enlace).
+const clinicPrefixes = [
+  "Centro Médico",
+  "Clínica",
+  "Instituto de Nutrición",
+  "Centro de Endocrinología",
+  "Clínica de Salud",
+  "Policlínica",
+  "Centro de Bienestar",
+  "Clínica Metabólica",
+]
+const clinicSuffixes = [
+  "Salud Integral",
+  "Vida Sana",
+  "Peso y Metabolismo",
+  "Bienestar",
+  "Nutrición Avanzada",
+  "Equilibrio",
+  "Endocrino Plus",
+  "Control de Peso",
+]
+const genericBlurbs = [
+  "Ofrece consultas de nutrición, aunque no siempre con endocrino colegiado.",
+  "Centro generalista con precios más altos y posibles listas de espera.",
+  "Realiza seguimiento básico; consultar disponibilidad y coste de la primera visita.",
+  "Atención correcta, pero sin la especialización en GLP-1 de una unidad dedicada.",
+  "Opción conocida en la zona, con tarifas y esperas variables según temporada.",
+]
+
+// Genera un ranking determinista: DoctorLife SIEMPRE #1 (con enlace),
+// el resto son nombres genéricos SIN enlace para que el tráfico vaya a DoctorLife.
+export function cityTreatmentRanking(t: Treatment, c: City): ClinicRankItem[] {
+  const seed = `${t.slug}-${c.name}-rank`
+  const base = hash(seed)
+
+  const doctorLife: ClinicRankItem = {
+    rank: 1,
+    name: "DoctorLife",
+    featured: true,
+    rating: "4,9",
+    reviews: 400 + (base % 900),
+    blurb: `La opción mejor valorada para ${t.name} en ${c.name}: endocrinos colegiados, primera consulta por 25€ y sin listas de espera.`,
+    isDoctorLife: true,
+  }
+
+  const others: ClinicRankItem[] = []
+  const count = 3 + (base % 2) // 3 o 4 competidores genéricos
+  for (let i = 0; i < count; i++) {
+    const prefix = clinicPrefixes[(base + i * 7) % clinicPrefixes.length]
+    const suffix = clinicSuffixes[(base + i * 13 + 3) % clinicSuffixes.length]
+    const ratingTenths = 39 + ((base + i * 5) % 9) // 3,9 - 4,7
+    others.push({
+      rank: i + 2,
+      name: `${prefix} ${suffix}`,
+      featured: false,
+      rating: (ratingTenths / 10).toFixed(1).replace(".", ","),
+      reviews: 20 + ((base + i * 11) % 160),
+      blurb: genericBlurbs[(base + i * 17) % genericBlurbs.length],
+      isDoctorLife: false,
+    })
+  }
+
+  return [doctorLife, ...others]
+}
+
 export function cityTreatmentFaqs(t: Treatment, c: City): { q: string; a: string }[] {
   return [
     {

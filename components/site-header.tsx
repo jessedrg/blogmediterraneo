@@ -16,12 +16,12 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-border/70 bg-background/85 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4">
-        <Link href="/" className="flex items-center gap-2" aria-label={`${site.name} inicio`}>
+        <Link href="/" className="flex items-center gap-2" aria-label={`${site.siteName} inicio`}>
           <span className="flex size-9 items-center justify-center rounded-full bg-primary text-primary-foreground">
             <HeartPulse className="size-5" />
           </span>
-          <span className="text-lg font-bold tracking-tight text-foreground">
-            {site.name}
+          <span className="text-base font-bold leading-none tracking-tight text-foreground sm:text-lg">
+            {site.siteName}
           </span>
         </Link>
 

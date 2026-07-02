@@ -4,11 +4,12 @@ import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { CtaBanner } from "@/components/sections"
 import { posts } from "@/lib/blog"
+import { site } from "@/lib/site"
 
 export const metadata: Metadata = {
-  title: "Blog | Tratamientos GLP-1 y pérdida de peso",
+  title: `${site.siteName} | Blog sobre tratamientos GLP-1 y pérdida de peso`,
   description:
-    "Artículos sobre tratamientos GLP-1, Ozempic, Wegovy, Mounjaro y pérdida de peso con supervisión de endocrinos. Información clara y fiable de DoctorLife.",
+    "Artículos y comparativas sobre tratamientos GLP-1, Ozempic, Wegovy, Mounjaro y pérdida de peso con supervisión de endocrinos. Información clara y fiable.",
   alternates: { canonical: "/blog" },
 }
 
@@ -35,11 +36,11 @@ export default function BlogPage() {
             / <span className="text-foreground">Blog</span>
           </nav>
           <h1 className="mt-4 text-balance text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
-            Blog de salud y pérdida de peso
+            {site.siteName}
           </h1>
           <p className="mt-4 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
-            Información clara y fiable sobre tratamientos GLP-1, endocrinología y control del peso,
-            revisada con criterio médico.
+            El blog de {site.domain}: información, guías y comparativas sobre tratamientos GLP-1,
+            endocrinología y control del peso, revisadas con criterio médico.
           </p>
         </section>
 
